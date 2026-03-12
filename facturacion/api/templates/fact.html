@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Cliente</title>
+    <!-- Incluye Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h1>Buscar Cliente</h1>
+    <!-- Botón para abrir el modal de búsqueda -->
+    <button class="btn btn-primary" onclick="$('#buscarClienteModal').modal('show')">Buscar Cliente</button>
+    
+    <!-- Información del Cliente Seleccionado -->
+    <div id="clienteInfo" class="mt-3">
+        <p>Información del cliente aparecerá aquí...</p>
+    </div>
+    
+    <!-- Modal para buscar cliente -->
+    <div id="buscarClienteModal" class="modal fade" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Buscar Cliente</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+    
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input type="text" id="nombreInput" placeholder="Ingrese el nombre" class="form-control mb-2" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="apellidoInput" placeholder="Ingrese el apellido" class="form-control mb-2" required>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="buscarCliente()">Buscar</button>
+                    <div id="resultadosBusqueda" class="mt-3"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para buscar productos -->
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#productModal">
+        Buscar Productos
+    </button>
+    <div class="modal fade" id="productModal" tabindex="-1" role="dialog" aria-labelledby="productModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalLabel">Buscar Productos</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <input type="text" id="searchName" placeholder="Buscar por nombre..." class="form-control mb-2">
+                    </div>
+                    <div class="form-group">
+                        <select id="searchCategory" class="form-control mb-2">
+                            <option value="">Seleccione una categoría</option>
+                            <!-- Las categorías se cargarán aquí -->
+                        </select>
+                    </div>
+                    <button id="searchButton" class="btn btn-primary mb-2">Buscar</button>
+                    <button id="clearButton" class="btn btn-secondary mb-2">Limpiar búsqueda</button>
+    
+                    <table class="table table-bordered" id="productTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Cantidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Los productos se llenarán aquí -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="acceptButton" class="btn btn-primary">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Estilos para el modal -->
+<style>
+    .modal-body {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    .modal-dialog {
+        max-width: 800px; /* Ancho máximo del modal */
+        width: 100%; /* Ancho completo en pantallas pequeñas */
+    }
+    
+    .modal-content {
+        max-height: 600px; /* Altura máxima del contenido del modal */
+        overflow-y: auto; /* Permitir desplazamiento vertical si es necesario */
+    }
+</style>
+
+<!-- Incluye jQuery y Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+{% load static %}
+<script src="{% static 'js/clientes.js' %}" defer></script>
+<script src="{% static 'js/productos.js' %}" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+pip install virtualenv
+.\venv\Scripts\activate
+Python mange.py runserver
+
+pip install djangorestframework
+pip install djangorestframework-simplejwt
+
+--Vue.js
+npm install axios
+
